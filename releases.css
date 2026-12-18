@@ -3,7 +3,7 @@
 .release-post-page {
     --release-wash: rgba(123, 63, 209, .13);
     --release-line: rgba(123, 63, 209, .28);
-    overflow-x: hidden;
+    background-image: radial-gradient(ellipse 75% 320px at 50% 56px, var(--release-wash), transparent 78%);
 }
 .dark.release-list-page,
 .dark.release-post-page,
@@ -18,16 +18,8 @@ html.dark body.release-post-page {
     --release-wash: rgba(191, 90, 242, .14);
     --release-line: rgba(191, 90, 242, .32);
 }
-.release-list-page main,
-.release-post-page main { position: relative; isolation: isolate; }
-.release-list-page main::before,
-.release-post-page main::before {
-    content: ""; position: absolute; z-index: -1; pointer-events: none;
-    inset: -56px -35vw auto; height: 430px;
-    background: radial-gradient(ellipse 46% 75% at 50% 0%, var(--release-wash), transparent 78%);
-}
 .release-list-page main { max-width: 1240px; padding-top: 28px; }
-.release-intro { text-align: left; padding: 0 0 24px; }
+.release-intro { text-align: start; padding: 0 0 24px; }
 .release-eyebrow {
     display: inline-block; color: var(--violet-text); background: var(--violet-soft);
     border: 1px solid var(--release-line); border-radius: 999px;
@@ -66,12 +58,18 @@ html.dark body.release-post-page {
 }
 .release-post-page .meta { color: var(--violet-text); font-size: 14px; font-weight: 700; margin: 0 0 18px; }
 .release-post-page h1 { font-size: clamp(30px, 4.6vw, 43px); letter-spacing: -.035em; line-height: 1.18; margin: 0 0 28px; overflow-wrap: anywhere; }
+.release-post-page h1, .story h2, .release .lead, .story figcaption { text-wrap: balance; }
+.story h2 { overflow-wrap: anywhere; }
 .story p, .story li { color: var(--text-sec); font-size: 18px; line-height: 1.75; margin: 0 0 20px; }
 .story strong { color: var(--text); }
 .story ul { padding-inline-start: 22px; }
 .story .shot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0 36px; }
 .story .shot { margin: 0; text-align: center; min-width: 0; }
+.story .shot a { display: block; width: fit-content; max-width: 100%; margin-inline: auto; }
 .story .shot img { display: block; max-width: 100%; max-height: 500px; width: auto; height: auto; margin: 0 auto; border-radius: 16px; box-shadow: var(--card-shadow); }
+.story .shot-pair:has(> div) { align-items: center; }
+.story .shot-pair > div p:last-child { margin-bottom: 0; }
+.story .shot-pair > div + .shot img { max-height: 580px; }
 .story .shot figcaption { color: var(--text-sec); font-size: 13px; line-height: 1.4; margin-top: 10px; }
 .release-post-page .cta { margin: 16px 0 0; }
 .post-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
@@ -100,6 +98,10 @@ html.dark body.release-post-page {
     .release-post-page article { border-radius: 20px; }
     .story p, .story li { font-size: 16px; }
     .story .shot-pair { grid-template-columns: 1fr; gap: 24px; }
+    /* On phones put the example just after the opening paragraph, before the instructions. */
+    .story h2 + .shot-pair > div { display: contents; }
+    .story h2 + .shot-pair > div > p { margin: 0; }
+    .story h2 + .shot-pair > div + .shot { grid-row: 2; }
 }
 @media (max-width: 900px) { .release-list-page #releases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 580px) { .release-list-page #releases { grid-template-columns: 1fr; } }

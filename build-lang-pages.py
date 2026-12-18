@@ -143,6 +143,13 @@ def localise(src, L, code, langs):
         return block
     page = re.sub(r'<script type="application/ld\+json">.*?</script>', ld_sub, page, flags=re.S)
 
+    # Match the first image request to the language before scripts run.
+    if code == "ru":
+        for layout in ("wide", "phone"):
+            stem = f"/assets/hero-measurement-{layout}"
+            page = page.replace(f'"{stem}.webp"', f'"{stem}-ru.webp"')
+        page = page.replace(f'alt="{en["hero_photo"]}"', f'alt="{html.escape(t("hero_photo"), quote=True)}"')
+
     # Store badges and policy links, as the script would set them.
     apple = "en" if code in ("uk", "ar") else code
     page = re.sub(r'src="badges/app-store-en\.svg"', f'src="/badges/app-store-{apple}.svg"', page)
@@ -154,6 +161,7 @@ def localise(src, L, code, langs):
 
     # "What's new" has its own page per language (build-whats-new.py).
     page = page.replace('href="/whats-new.html"', f'href="/{code}/whats-new.html"')
+    page = page.replace('href="/whats-new/', f'href="/{code}/whats-new/')
 
     # The page's script: this page's language, not a guess.
     if "var PAGE_LANG = 'en'; /*PAGE_LANG*/" not in page:

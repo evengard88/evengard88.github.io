@@ -32,6 +32,8 @@ def home_path(lang):
 
 # version shown, release date, Android versionCode whose changelog carries the notes.
 RELEASES = [
+    ("1.9.4", "2026-12-18", 121),
+    ("1.9.0", "2026-12-08", 114),
     ("1.8.4", "", 85),  # Release date will be added after store availability is confirmed.
     ("1.8.3", "", 83),  # Preparing; no release date announced yet.
     ("1.8.2", "", 81),
@@ -42,6 +44,9 @@ RELEASES = [
     ("1.6.1", "2026-06-30", 49),
     ("1.6.0", "2026-06-19", 48),
 ]
+
+# Release notes for features that require a mobile app, such as AR capture.
+MOBILE_RELEASES = {114, 121}
 
 # Before the changelog files existed: the App Store "What's New" of the time, English only.
 LEGACY = [
@@ -107,15 +112,15 @@ def story_html(code, lang):
             if not in_shots:
                 out.append('<div class="shot-pair">')
                 in_shots = True
-            alt = img.group(1).replace("&", "&amp;").replace('"', "&quot;")
-            out.append(f'<figure class="shot"><img src="{img.group(2)}" alt="{alt}" loading="lazy"><figcaption>{alt}</figcaption></figure>')
+            alt, src = esc(img.group(1)), esc(img.group(2))
+            out.append(f'<figure class="shot"><a href="{src}"><img src="{src}" alt="{alt}" loading="lazy"></a><figcaption>{alt}</figcaption></figure>')
             continue
         if in_shots:
             out.append('</div>')
             in_shots = False
         t = p.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
-        out.append(f"<p>{t}</p>")
+        out.append(f"<h2>{t[3:]}</h2>" if t.startswith("## ") else f"<p>{t}</p>")
     if in_shots:
         out.append('</div>')
     return "".join(out)
@@ -179,15 +184,20 @@ def build():
     for lang, locale in LOCALES.items():
         releases = []
         for version, date, code in RELEASES:
-            path = os.path.join(META, locale, "changelogs", f"{code}.txt")
-            fallback = os.path.join(META, "en-US", "changelogs", f"{code}.txt")
-            src = path if os.path.exists(path) else fallback
-            if not os.path.exists(src):
-                sys.exit(f"missing changelog {src}")
-            items = bullets(src)
             story = story_html(code, lang)
+            # A translated post supplies both the article and its teaser. Only
+            # languages without a post need the store notes (or their fallback).
+            items, english_only = [], False
+            if not story:
+                path = os.path.join(META, locale, "changelogs", f"{code}.txt")
+                fallback = os.path.join(META, "en-US", "changelogs", f"{code}.txt")
+                src = path if os.path.exists(path) else fallback
+                if not os.path.exists(src):
+                    sys.exit(f"missing changelog {src}")
+                items = bullets(src)
+                english_only = src == fallback and lang != "en"
             lead = first_sentence(story) if story else items[0]
-            releases.append({"v": version, "d": date, "items": items, "en": src == fallback and lang != "en",
+            releases.append({"v": version, "d": date, "items": items, "en": english_only,
                              "story": story, "post": post_path(lang, version),
                              "lead": lead, "code": code})
         for version, date, items in LEGACY:
@@ -337,6 +347,17 @@ def html(data, lang):
 """
 
 
+def post_action(code, lang, pu):
+    # AR capture is available only in the mobile apps. Use the same badges as the home page.
+    if code in MOBILE_RELEASES:
+        apple = "en" if lang in ("uk", "ar") else lang
+        return f"""<div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:28px">
+                <a href="https://apps.apple.com/app/snake-measurer/id6760619393"><img src="/badges/app-store-{apple}.svg" height="48" alt="App Store"></a>
+                <a href="https://play.google.com/store/apps/details?id=app.serpwidgets.snakemeasurer"><img src="/badges/google-play-{lang}.png" height="48" alt="Google Play"></a>
+            </div>"""
+    return f'<a class="btn cta" href="/app/">{esc(pu["open"])} &rarr;</a>'
+
+
 def post_html(data, lang, idx):
     r = data[lang][idx]
     ui = UI.get(lang, UI["en"])
@@ -361,6 +382,21 @@ def post_html(data, lang, idx):
     if r["story"]:
         body = story_without_lead(r["story"], r["lead"])
         description = re.sub(r'<[^>]+>', '', r['story'])[:300]
+        if r.get("code") in MOBILE_RELEASES:
+            description = re.sub(r'<[^>]+>', '', body.split("</p>", 1)[0])
+            # Place the preceding paragraphs beside each single shot. Keep comparisons together.
+            groups = re.split(r'(<div class="shot-pair">.*?</div>)', body)
+            for i in range(1, len(groups), 2):
+                if groups[i - 1] and groups[i].count('<figure') == 1:
+                    # Keep section headings above both columns. A short opening
+                    # paragraph can span the full width before the camera example.
+                    text = groups[i - 1]
+                    split = text.rfind('</h2>') + len('</h2>') if '</h2>' in text else 0
+                    if i == 1 and '<h2>' in body and text.count('<p>') > 1:
+                        split = text.index('</p>') + len('</p>')
+                    groups[i - 1], text = text[:split], text[split:]
+                    groups[i] = groups[i].replace('><figure', f'><div>{text}</div><figure', 1)
+            body = ''.join(groups)
     else:
         # The first translated store note is the heading; the others form the article.
         body = '<ul>' + ''.join(f'<li>{esc(item)}</li>' for item in r['items'][1:]) + '</ul>'
@@ -403,7 +439,7 @@ def post_html(data, lang, idx):
             <p class="meta">Snake Measurer {esc(r["v"])}{(' · <time datetime="' + r['d'] + '" id="postDate">' + r['d'] + '</time>') if r['d'] else ''}</p>
             {language_note}<h1{content_lang}>{esc(r["lead"])}</h1>
             <div class="story"{content_lang}>{body}</div>
-            <a class="btn cta" href="/app/">{esc(pu["open"])} &rarr;</a>
+            {post_action(r.get('code'), lang, pu)}
         </article>
         <nav class="post-nav">{nav}</nav>
         <p class="langs">{other}</p>
