@@ -571,27 +571,6 @@
             .hero-visual { flex: 0 0 auto; }
         }
 
-        .release-feature {
-            display: flex; align-items: center; gap: clamp(14px, 3vw, 24px);
-            max-width: 760px; margin: clamp(36px, 5vw, 60px) auto 0;
-            padding: 12px; padding-inline-end: clamp(14px, 3vw, 24px);
-            border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--card-shadow);
-            background: var(--bg-card); color: var(--text); text-align: start;
-            font-size: clamp(17px, 2.3vw, 23px); font-weight: 700; line-height: 1.25;
-        }
-        .release-feature img {
-            width: clamp(68px, 12vw, 112px); height: clamp(68px, 10vw, 88px);
-            object-fit: cover; border-radius: 12px; flex: none;
-        }
-        .release-feature small {
-            display: block; color: var(--violet-text); margin-block-end: 5px;
-            font-size: 13px; font-weight: 600; letter-spacing: .01em;
-        }
-        .release-feature svg { margin-inline-start: auto; flex: none; color: var(--accent); }
-        [dir="rtl"] .release-feature svg { transform: scaleX(-1); }
-        .release-feature:hover { border-color: var(--accent); text-decoration: none; }
-        .release-feature:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-
         /* ── Store badges ── */
         .store-badges { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; justify-content: center; }
         @media (min-width: 880px) { .store-badges { justify-content: flex-start; } }
@@ -982,14 +961,6 @@
                  measuring frames, 1200px wide. -->
         </div>
     </div>
-    <a class="release-feature" href="/whats-new/1.9.4/">
-        <img src="/whats-new-media/1.9.4-bend.jpg" alt="" width="112" height="88" loading="lazy">
-        <span>
-            <small><span data-t="whats_new">What's new</span> · <bdi>1.9.4</bdi></small>
-            <span data-t="release_story">AR, a table and the tip of a tail</span>
-        </span>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-    </a>
 </section>
 
 <!-- How It Works -->
@@ -1268,7 +1239,6 @@
             nav_cta: "Open online",
             pricing: "Pricing",
             whats_new: "What's new",
-            release_story: "AR, a table and the tip of a tail",
             hero_title: "Measure Your Snake's Length from Photos",
             hero_sub: "Track your snake’s growth from photos. Use a ruler or card for scale, or take a photo without one in AR mode on a supported phone or tablet.",
             hero_cta: "Measure online",
@@ -1339,7 +1309,6 @@
             nav_cta: "Открыть онлайн",
             pricing: "Цены",
             whats_new: "Что нового",
-            release_story: "AR, край стола и кончик хвоста",
             hero_title: "\u0418\u0437\u043c\u0435\u0440\u044f\u0439\u0442\u0435 \u0434\u043b\u0438\u043d\u0443 \u0437\u043c\u0435\u0438 \u043f\u043e \u0444\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0438\u0438",
             hero_sub: "Следите за ростом змеи по фото с линейкой или картой. На совместимом телефоне или планшете снимайте без линейки в режиме AR.",
             hero_cta: "\u0418\u0437\u043c\u0435\u0440\u0438\u0442\u044c \u043e\u043d\u043b\u0430\u0439\u043d",
@@ -1410,7 +1379,6 @@
             nav_cta: "Abrir en línea",
             pricing: "Precios",
             whats_new: "Novedades",
-            release_story: "La realidad aumentada, una mesa y la punta de una cola",
             hero_title: "Mide la longitud de tu serpiente con fotos",
             hero_sub: "Sigue el crecimiento de tu serpiente con fotos. Usa una regla o tarjeta como referencia, o haz la foto sin ellas en modo AR con un móvil o una tableta compatible.",
             hero_cta: "Medir en l\u00ednea",
@@ -1475,7 +1443,6 @@
             nav_cta: "Ouvrir en ligne",
             pricing: "Tarifs",
             whats_new: "Nouveautés",
-            release_story: "Le mode AR, une table et un bout de queue",
             hero_title: "Mesurez votre serpent \u00e0 partir de photos",
             hero_sub: "Suivez la croissance de votre serpent en photo. Utilisez une règle ou une carte comme repère, ou prenez la photo sans repère en mode AR sur un appareil compatible.",
             hero_cta: "Mesurer en ligne",
@@ -1540,7 +1507,6 @@
             nav_cta: "Online öffnen",
             pricing: "Preise",
             whats_new: "Neuigkeiten",
-            release_story: "AR, eine Tischkante und eine Schwanzspitze",
             hero_title: "Messen Sie Ihre Schlange anhand von Fotos",
             hero_sub: "Verfolgen Sie das Wachstum Ihrer Schlange auf Fotos. Nutzen Sie ein Lineal oder eine Karte als Maßstab oder fotografieren Sie auf einem kompatiblen Gerät im AR-Modus ohne Lineal.",
             hero_cta: "Online messen",
@@ -1605,7 +1571,6 @@
             nav_cta: "Abrir online",
             pricing: "Preços",
             whats_new: "Novidades",
-            release_story: "A realidade aumentada, uma mesa e a pontinha da cauda",
             hero_title: "Me\u00e7a o comprimento da sua cobra com fotos",
             hero_sub: "Acompanhe o crescimento da sua cobra por fotos. Use uma régua ou um cartão como referência ou tire a foto sem régua no modo AR em um aparelho compatível.",
             hero_cta: "Medir online",
@@ -1670,7 +1635,6 @@
             nav_cta: "Apri online",
             pricing: "Prezzi",
             whats_new: "Novità",
-            release_story: "La realtà aumentata, un tavolo e la punta della coda",
             hero_title: "Misura la lunghezza del tuo serpente dalle foto",
             hero_sub: "Segui la crescita del tuo serpente con le foto. Usa un righello o una carta come riferimento oppure scatta senza righello in modalità AR su un dispositivo compatibile.",
             hero_cta: "Misura online",
@@ -1735,7 +1699,6 @@
             nav_cta: "Відкрити онлайн",
             pricing: "Ціни",
             whats_new: "Що нового",
-            release_story: "AR, край столу й кінчик хвоста",
             hero_title: "Вимірюйте довжину змії за фотографіями",
             hero_sub: "Стежте за ростом змії за фотографіями. Для масштабу покладіть поряд лінійку або картку. На сумісному телефоні чи планшеті можна знімати без лінійки в режимі AR.",
             hero_cta: "\u0412\u0438\u043c\u0456\u0440\u044f\u0442\u0438 \u043e\u043d\u043b\u0430\u0439\u043d",
@@ -1805,7 +1768,6 @@
             nav_cta: "Online openen",
             pricing: "Prijzen",
             whats_new: "Wat is nieuw",
-            release_story: "AR, een tafel en een staartpuntje",
             hero_title: "Meet de lengte van je slang met foto’s",
             hero_sub: "Volg de groei van je slang met foto’s. Gebruik een liniaal of pasje als referentie, of maak op een geschikt toestel een foto zonder liniaal in de AR-modus.",
             hero_cta: "Online meten",
@@ -1875,7 +1837,6 @@
             nav_cta: "Otwórz online",
             pricing: "Cennik",
             whats_new: "Co nowego",
-            release_story: "AR, krawędź stołu i czubek ogona",
             hero_title: "Zmierz długość swojego węża na podstawie zdjęć",
             hero_sub: "Śledź wzrost węża na zdjęciach. Użyj linijki lub karty do ustalenia skali albo zrób zdjęcie bez linijki w trybie AR na zgodnym urządzeniu.",
             hero_cta: "Zmierz online",
@@ -1945,7 +1906,6 @@
             nav_cta: "オンラインで開く",
             pricing: "料金",
             whats_new: "新機能",
-            release_story: "ARとテーブルと、しっぽの先",
             hero_title: "写真からヘビの長さを測定",
             hero_sub: "写真でヘビの成長を記録しましょう。長さの基準には定規やカードが使えます。対応端末なら、ARモードで定規なしでも撮影できます。",
             hero_cta: "\u30aa\u30f3\u30e9\u30a4\u30f3\u3067\u6e2c\u308b",
@@ -2015,7 +1975,6 @@
             nav_cta: "온라인으로 열기",
             pricing: "가격",
             whats_new: "새로운 기능",
-            release_story: "AR과 테이블, 그리고 꼬리 끝",
             hero_title: "사진으로 뱀의 길이를 측정하세요",
             hero_sub: "사진으로 뱀의 성장을 기록하세요. 자나 카드로 크기를 비교하거나, 지원 기기에서 AR 모드로 자 없이 촬영할 수 있어요.",
             hero_cta: "\uc628\ub77c\uc778\uc73c\ub85c \uce21\uc815",
@@ -2085,7 +2044,6 @@
             nav_cta: "فتح عبر الإنترنت",
             pricing: "الأسعار",
             whats_new: "ما الجديد",
-            release_story: "الواقع المعزّز وحافّة الطاولة وطرف الذيل",
             hero_title: "قِس طول ثعبانك من الصور",
             hero_sub: "تابع نمو ثعبانك بالصور. استخدم مسطرة أو بطاقة لتحديد المقياس، أو التقط الصورة من دون مسطرة بوضع الواقع المعزز (AR) على جهاز متوافق.",
             hero_cta: "\u0627\u0644\u0642\u064a\u0627\u0633 \u0639\u0628\u0631 \u0627\u0644\u0625\u0646\u062a\u0631\u0646\u062a",
@@ -2222,8 +2180,6 @@
         /* "What's new" has a page per language too. */
         var wn = document.querySelectorAll('a[data-t="whats_new"]');
         for (var w = 0; w < wn.length; w++) wn[w].setAttribute('href', code === 'en' ? '/whats-new.html' : '/' + code + '/whats-new.html');
-        var feature = document.querySelector('.release-feature');
-        if (feature) feature.href = pageUrl(code) + feature.pathname.replace(/^\/(?:[a-z]{2}\/)?/, '');
 
         /* Update policy links */
         var suffix = policySuffix[code] || '';
