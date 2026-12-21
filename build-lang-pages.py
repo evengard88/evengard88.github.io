@@ -9,12 +9,14 @@ script (the `L` table). This script:
   - writes landing/<lang>/index.html with the text, title, description and social tags already
     in that language (no script needed to read it), relative links made absolute;
   - rewrites the hreflang block and the footer language links on every page, the root included;
+  - renders pricing.html in every language using pricing.json and pricing.css;
   - writes landing/sitemap.xml with each page and its language alternates.
 
 Run after editing index.html:   python3 landing/build-lang-pages.py
 Needs node (to read the translation table exactly as the browser does).
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -135,7 +137,7 @@ def localise(src, L, code, langs):
     def ld_sub(m):
         block = m.group(0)
         for key, en_val in en.items():
-            if not isinstance(en_val, str) or len(en_val) < 12 or not t(key) or t(key) == en_val:
+            if not isinstance(en_val, str) or (len(en_val) < 12 and not re.fullmatch(r"q[0-9]+", key)) or not t(key) or t(key) == en_val:
                 continue
             block = block.replace(json.dumps(en_val, ensure_ascii=False)[1:-1], json.dumps(t(key), ensure_ascii=False)[1:-1])
         if '"inLanguage"' not in block:
@@ -159,6 +161,7 @@ def localise(src, L, code, langs):
     page = re.sub(r'<a href="[^"]*" id="privacyLink"', f'<a href="/app/privacy-policy{suffix}.html" id="privacyLink"', page, count=1)
     page = re.sub(r'<a href="[^"]*" id="termsLink"', f'<a href="/app/terms{suffix}.html" id="termsLink"', page, count=1)
 
+    page = page.replace('href="/pricing.html"', f'href="/{code}/pricing.html"')
     # "What's new" has its own page per language (build-whats-new.py).
     page = page.replace('href="/whats-new.html"', f'href="/{code}/whats-new.html"')
     page = page.replace('href="/whats-new/', f'href="/{code}/whats-new/')
@@ -173,6 +176,137 @@ def localise(src, L, code, langs):
 
     page = replace_lang_links(page, langs, code)
     return page
+
+
+def build_pricing(translations, langs):
+    """Render the approved US offers on the SM paywall, including prices without JavaScript."""
+    with open(os.path.join(HERE, "pricing.json"), encoding="utf-8") as f:
+        copy = json.load(f)
+    if set(copy) != {code for code, _ in langs} or any(set(t) != set(copy["en"]) for t in copy.values()):
+        sys.exit("pricing.json must contain the same fields for every site language")
+    with open(os.path.join(HERE, "pricing.css"), "rb") as f:
+        css = hashlib.sha256(f.read()).hexdigest()[:12]
+    alternates = '\n'.join(
+        f'    <link rel="alternate" hreflang="{lang}" href="{page_url(lang)}pricing.html">'
+        for lang, _ in langs
+    )
+    icons = {
+        "free": '<path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="4"/>',
+        "measurer": '<path d="m3 16 13-13 5 5L8 21zM7 12l2 2m1-5 3 3m0-6 2 2"/>',
+        "premium": '<path d="M6 3h12a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 19c0-1 .9-2 2-2h14M8 12l3-3 2 2 3-4"/>',
+    }
+    for code, _ in langs:
+        t = {key: html.escape(val) for key, val in copy[code].items()}
+        nav = {key: html.escape(translations[code][key]) for key in ("whats_new", "terms", "privacy", "nav_cta")}
+        heading = t["title"].replace("Snake Measurer", "Snake&nbsp;Measurer")
+        home = path_url(code)
+        suffix = POLICY_SUFFIX.get(code, "")
+        direction = ' dir="rtl"' if code == 'ar' else ''
+        options = '\n'.join(
+            f'                    <option lang="{lang}" value="{path_url(lang)}pricing.html"{" selected" if code == lang else ""}>{html.escape(label)}</option>'
+            for lang, label in langs
+        )
+
+        def usd(value):
+            if code not in ("en", "ja", "ko", "ar"):
+                value = value.replace(".", ",")
+            amount = value + "\u00a0$" if code in ("fr", "ru", "de", "uk", "pl", "es", "it") else "$" + value
+            return f'<bdi dir="ltr">{amount}</bdi>'
+
+        def plan(kind, name, amount, keys):
+            price = usd(amount)
+            if kind != "free":
+                price = f'{t["year"]} {price}' if code in ("ko", "ja") else f'{price} {t["year"]}'
+            if kind == "measurer":
+                description = f'''<dl class="billing">
+                    <div><dt>{t["six"]}</dt><dd>{usd("4.99")}</dd></div>
+                    <div><dt>{t["lifetime"]}</dt><dd>{usd("24.99")}</dd></div>
+                </dl>'''
+            else:
+                description = f'<p class="billing">{t["start" if kind == "free" else "more"]}</p>'
+            items = '\n'.join(f'                    <li>{t[key]}</li>' for key in keys)
+            return f'''            <article class="plan {kind}">
+                <h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{icons[kind]}</svg>{name}</h2>
+                <p class="price">{price}</p>
+                {description}
+                <ul>
+{items}
+                </ul>
+            </article>'''
+
+        page = f'''<!DOCTYPE html>
+<!-- Generated by landing/build-lang-pages.py from pricing.json and the shared landing translations. -->
+<html lang="{code}"{direction}>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{t["title"]}</title>
+    <meta name="description" content="{t["free"]} · Measurer · Premium. {t["intro"]}">
+    <link rel="canonical" href="{page_url(code)}pricing.html">
+    <link rel="alternate" hreflang="x-default" href="{SITE}/pricing.html">
+{alternates}
+    <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <script>(function(){{try{{var s=localStorage.getItem('landing_theme');if(s==='dark'||(s!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');}}catch(e){{}}}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css">
+    <link rel="stylesheet" href="/pricing.css?v={css}">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="{home}" class="logo"><img src="/icon-192.png" alt="" width="32" height="32"><span>Snake Measurer</span></a>
+            <nav class="nav-links">
+                <a class="opt" href="{home}">{t["home"]}</a>
+                <a class="opt" href="{home}whats-new.html">{nav["whats_new"]}</a>
+                <a class="opt btn" href="/app/">{nav["nav_cta"]}</a>
+                <select class="lang-select" aria-label="Language" onchange="location.assign(this.value)">
+{options}
+                </select>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <h1>{heading}</h1>
+        <p class="subtitle">{t["intro"]}</p>
+        <div class="plans">
+{plan("free", t["free"], "0", ["snakes", "saved", "trial", "basic"])}
+{plan("measurer", "Measurer", "7.99", ["profiles10", "unlimited", "auto", "basic"])}
+{plan("premium", "Premium", "12.99", ["profiles150", "unlimited", "schedules", "photos"])}
+        </div>
+        <p class="note account">{t["account"]}</p>
+        <p class="note">{t["region"]}</p>
+        <a class="btn" href="/app/">{t["open"]}</a>
+        <section class="manage">
+            <h2>{t["manage"]}</h2>
+            <p>{t["renew"]}</p>
+            <div class="stores">
+                <a href="https://apps.apple.com/account/subscriptions">App Store</a>
+                <a href="https://play.google.com/store/account/subscriptions">Google Play</a>
+            </div>
+            <p>{t["web"]}</p>
+            <a href="/refund-policy.html">{t["refund"]}</a>
+        </section>
+    </main>
+    <footer>
+        <div class="legal">
+            <a href="{home}">{t["home"]}</a>
+            <a href="{home}whats-new.html">{nav["whats_new"]}</a>
+            <a href="/app/terms{suffix}.html">{nav["terms"]}</a>
+            <a href="/app/privacy-policy{suffix}.html">{nav["privacy"]}</a>
+            <a dir="ltr" href="mailto:support@snakemeasurer.com">support@snakemeasurer.com</a>
+        </div>
+        <p>© 2026 Snake Measurer</p>
+    </footer>
+</body>
+</html>
+'''
+        with open(os.path.join(HERE, home.strip('/'), 'pricing.html'), 'w', encoding='utf-8') as f:
+            f.write(page)
 
 
 def main():
@@ -198,6 +332,7 @@ def main():
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
             f.write(localise(root, L, code, langs))
 
+    build_pricing(L, langs)
     today = datetime.date.today().isoformat()
     alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{c}" href="{page_url(c)}"/>' for c in codes)
     alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{page_url("en")}"/>'
@@ -222,8 +357,12 @@ def main():
             p_alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{by_lang["en"]}"/>'
         for c, u in sorted(by_lang.items()):
             urls.append(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{today}</lastmod>\n    <priority>0.5</priority>{p_alts}\n  </url>")
+    pricing_alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{c}" href="{page_url(c)}pricing.html"/>' for c in codes)
+    pricing_alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/pricing.html"/>'
+    for c in codes:
+        urls.append(f"  <url>\n    <loc>{page_url(c)}pricing.html</loc>\n    <lastmod>{today}</lastmod>\n    <priority>0.7</priority>{pricing_alts}\n  </url>")
     # Privacy Policy and Terms intentionally carry noindex and must not be in the sitemap.
-    for path, prio in [("/pricing.html", "0.7"), ("/app/", "0.8"), ("/refund-policy.html", "0.3")]:
+    for path, prio in [("/app/", "0.8"), ("/refund-policy.html", "0.3")]:
         urls.append(f"  <url>\n    <loc>{SITE}{path}</loc>\n    <lastmod>{today}</lastmod>\n    <priority>{prio}</priority>\n  </url>")
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

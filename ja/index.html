@@ -146,7 +146,7 @@
             },
             {
                 "@type": "Question",
-                "name": "Will Snake Measurer remind me to measure?",
+                "name": "測定を思い出させてくれますか？",
                 "acceptedAnswer": {
                     "@type": "Answer",
                     "text": "iOS と Android では、リマインダーはヘビごとに設定できます（2週間ごと・毎月・それ以上の間隔）。同じ日に複数が重なると通知は1件にまとまり、1日に2回以上は届きません。"
@@ -162,10 +162,10 @@
             },
             {
                 "@type": "Question",
-                "name": "Is Snake Measurer free?",
+                "name": "無料ですか？",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "測定、成長グラフ、CSV エクスポート、同期は無料です。測定を 30 件保存し、プロフィールを 3 件作成できます。プレミアムでは上限がなくなり、AI 自動トレースが使えます。iOS と Android では保存する測定 10 件まで AI を無料で試せます。"
+                    "text": "はい。測定、成長グラフ、エクスポート、同期は無料です。ヘビを3匹まで登録でき、測定記録を30件保存できます。iOSとAndroidでは、写真10枚分の自動トレース結果を保存できます。Measurerでは記録の保存件数に制限がなく、自動トレースが使え、動物を10匹まで登録できます。PremiumではScalebookの高度な飼育記録機能が加わり、上限は150匹になります。"
                 }
             }
         ]
@@ -758,11 +758,11 @@
         }
         .faq-item.open .faq-q::after { content: '\2212'; }
         .faq-a {
-            max-height: 0; overflow: hidden;
-            transition: max-height 0.35s ease, padding 0.35s ease;
+            display: grid; grid-template-rows: 0fr; overflow: hidden;
+            transition: grid-template-rows 0.35s ease, padding 0.35s ease;
         }
-        .faq-item.open .faq-a { max-height: 300px; }
-        .faq-a p { font-size: 15px; color: var(--text-sec); line-height: 1.6; padding-bottom: 20px; }
+        .faq-item.open .faq-a { grid-template-rows: 1fr; padding-bottom: 20px; }
+        .faq-a p { min-height: 0; overflow: hidden; font-size: 15px; color: var(--text-sec); line-height: 1.6; }
 
         .final-cta { padding: 64px 24px 72px; text-align: center; border-top: 1px solid var(--border); }
         .final-cta p { font-size: 20px; color: var(--text-sec); margin-bottom: 24px; }
@@ -893,7 +893,7 @@
             <!-- Shown again with the Scalebook section (owner, 2026-10-28), marked Beta like it. -->
             <a href="#diary"><span data-t="nav_diary">日記</span> <span class="nav-beta">Beta</span></a>
             <a href="#faq" data-t="nav_faq">よくある質問</a>
-            <a href="/pricing.html" data-t="pricing">料金</a>
+            <a href="/ja/pricing.html" data-t="pricing">料金</a>
             <a href="/ja/whats-new.html" data-t="whats_new">新機能</a>
         </nav>
         <div class="header-actions">
@@ -1178,7 +1178,7 @@
             </div>
             <div class="faq-item">
                 <button class="faq-q" data-t="q4">無料ですか？</button>
-                <div class="faq-a"><p data-t="a4">測定、成長グラフ、CSV エクスポート、同期は無料です。測定を 30 件保存し、プロフィールを 3 件作成できます。プレミアムでは上限がなくなり、AI 自動トレースが使えます。iOS と Android では保存する測定 10 件まで AI を無料で試せます。</p></div>
+                <div class="faq-a"><p data-t="a4">はい。測定、成長グラフ、エクスポート、同期は無料です。ヘビを3匹まで登録でき、測定記録を30件保存できます。iOSとAndroidでは、写真10枚分の自動トレース結果を保存できます。Measurerでは記録の保存件数に制限がなく、自動トレースが使え、動物を10匹まで登録できます。PremiumではScalebookの高度な飼育記録機能が加わり、上限は150匹になります。</p></div>
             </div>
         </div>
     </div>
@@ -1215,7 +1215,7 @@
 <footer>
     <div class="container">
         <div class="footer-links">
-            <a href="/pricing.html" data-t="pricing">料金</a>
+            <a href="/ja/pricing.html" data-t="pricing">料金</a>
             <a href="/ja/whats-new.html" data-t="whats_new">新機能</a>
             <a href="/app/privacy-policy.html" id="privacyLink" data-t="privacy">プライバシーポリシー</a>
             <a href="/app/terms.html" id="termsLink" data-t="terms">利用規約</a>
@@ -1288,7 +1288,7 @@
             q3: "How accurate is it?",
             a3: "Shoot straight down and keep the snake on a flat surface. AR estimates the scale and can be slightly less accurate. For the most precise comparison, include a ruler.",
             q4: "Is it free?",
-            a4: "The free plan includes measuring, growth charts, CSV export and cloud sync, with room for 30 saved measurements and 3 animal profiles. Premium removes the history and profile limits and unlocks AI auto-tracing. On iOS and Android you can try AI on up to 10 saved measurements for free.",
+            a4: "Yes. Measuring, growth charts, export and sync are free. You can track up to 3 snakes and save 30 measurements. On iOS and Android you can save auto-traced results for 10 photos. Measurer includes unlimited measurement history, auto-tracing and up to 10 animals. Premium adds the advanced Scalebook diary and raises the limit to 150 animals.",
             q5: "Can I measure photos I took months ago?",
             a5: "Yes, if the original photo includes an object of known size. AR can only capture the scale when you take the photo. If the app can read the date the photo was taken, it uses that date. You can check or change the date before saving, including for photos without a date.",
             q6: "Will it remind me to measure?",
@@ -1358,7 +1358,7 @@
             q3: "\u041d\u0430\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u044d\u0442\u043e \u0442\u043e\u0447\u043d\u043e?",
             a3: "Снимайте строго сверху на ровной поверхности. В режиме AR точность может быть немного ниже. Если хотите заметить даже небольшую прибавку в длине, используйте линейку.",
             q4: "\u042d\u0442\u043e \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u043e?",
-            a4: "\u041d\u0430 \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u043e\u043c \u043f\u043b\u0430\u043d\u0435 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u044b \u0438\u0437\u043c\u0435\u0440\u0435\u043d\u0438\u044f, \u0433\u0440\u0430\u0444\u0438\u043a\u0438 \u0440\u043e\u0441\u0442\u0430, \u044d\u043a\u0441\u043f\u043e\u0440\u0442 CSV \u0438 \u0441\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0430\u0446\u0438\u044f. \u041c\u043e\u0436\u043d\u043e \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c 30 \u0438\u0437\u043c\u0435\u0440\u0435\u043d\u0438\u0439 \u0438 \u0441\u043e\u0437\u0434\u0430\u0442\u044c 3 \u043f\u0440\u043e\u0444\u0438\u043b\u044f \u0436\u0438\u0432\u043e\u0442\u043d\u044b\u0445. \u041f\u0440\u0435\u043c\u0438\u0443\u043c \u0441\u043d\u0438\u043c\u0430\u0435\u0442 \u044d\u0442\u0438 \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u044f \u0438 \u043e\u0442\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u0418\u0418-\u0430\u0432\u0442\u043e\u0440\u0430\u0437\u043c\u0435\u0442\u043a\u0443. \u041d\u0430 iOS \u0438 Android \u0435\u0451 \u043c\u043e\u0436\u043d\u043e \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u043e \u043f\u043e\u043f\u0440\u043e\u0431\u043e\u0432\u0430\u0442\u044c \u043d\u0430 10 \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d\u043d\u044b\u0445 \u0438\u0437\u043c\u0435\u0440\u0435\u043d\u0438\u044f\u0445.",
+            a4: "Да. Бесплатно доступны замеры, графики роста, экспорт и синхронизация. Можно вести до 3 змей и сохранить 30 замеров. На iOS и Android можно сохранить авторазметку для 10 фото. Measurer даёт безлимитную историю, авторазметку и до 10 животных. Premium добавляет расширенный дневник Scalebook и повышает лимит до 150 животных.",
             q5: "\u041c\u043e\u0436\u043d\u043e \u0438\u0437\u043c\u0435\u0440\u0438\u0442\u044c \u0444\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0438\u0438, \u0441\u043d\u044f\u0442\u044b\u0435 \u043c\u0435\u0441\u044f\u0446\u044b \u043d\u0430\u0437\u0430\u0434?",
             a5: "Да, если на обычном фото виден предмет известного размера. Определить масштаб с помощью AR можно только в момент съёмки. Если приложение может прочитать дату съёмки, оно подставит её в измерение. Перед сохранением можно проверить или изменить дату, в том числе для снимков без даты.",
             q6: "Напомнит ли приложение о замере?",
@@ -1423,7 +1423,7 @@
             q3: "\u00bfQu\u00e9 tan preciso es?",
             a3: "Haz la foto desde arriba sobre una superficie plana. El modo AR puede ser algo menos preciso que una regla. Si buscas la mayor precisión, incluye una regla en la foto.",
             q4: "\u00bfEs gratis?",
-            a4: "Medir, consultar las gr\u00e1ficas de crecimiento, exportar a CSV y sincronizar en la nube es gratis. Puedes guardar 30 mediciones y crear 3 perfiles de animales. Premium elimina estos l\u00edmites y activa el trazado autom\u00e1tico con IA. En iOS y Android puedes probar la IA gratis en hasta 10 mediciones guardadas.",
+            a4: "Sí. Medir, consultar gráficas de crecimiento, exportar y sincronizar es gratis. Puedes llevar el registro de hasta 3 serpientes y guardar 30 mediciones. En iOS y Android puedes guardar el trazado automático de 10 fotos. Measurer incluye historial ilimitado, trazado automático y hasta 10 animales. Premium añade el diario avanzado de Scalebook y amplía el límite a 150 animales.",
             q5: "\u00bfPuedo medir fotos que hice hace meses?",
             a5: "Sí, si en la foto aparece un objeto de tamaño conocido. El modo AR solo capta la escala al hacer la foto. Si la app puede leer la fecha en que se tomó la foto, la usará. Puedes comprobar o cambiar la fecha antes de guardar, incluso si la foto no tiene fecha.",
             q6: "¿Me recordará que debo medir?",
@@ -1487,7 +1487,7 @@
             q3: "Quelle est la pr\u00e9cision\u00a0?",
             a3: "Photographiez le serpent à la verticale sur une surface plane. Le mode AR peut être un peu moins précis qu’une règle. Pour plus de précision, placez une règle à côté du serpent.",
             q4: "Est-ce gratuit\u00a0?",
-            a4: "Les mesures, courbes de croissance, exports CSV et la synchronisation sont gratuits. Vous pouvez enregistrer 30 mesures et cr\u00e9er 3 profils. Premium l\u00e8ve ces limites et d\u00e9bloque le trac\u00e9 automatique par IA. Sur iOS et Android, vous pouvez essayer gratuitement l\u2019IA sur 10 mesures enregistr\u00e9es.",
+            a4: "Oui. Les mesures, les courbes de croissance, l’export et la synchronisation sont gratuits. Vous pouvez suivre jusqu’à 3 serpents et enregistrer 30 mesures. Sur iOS et Android, vous pouvez enregistrer le tracé automatique de 10 photos. Measurer inclut un historique illimité, le tracé automatique et le suivi de 10 animaux. Premium ajoute le carnet avancé de Scalebook et porte la limite à 150 animaux.",
             q5: "Puis-je mesurer des photos prises il y a des mois ?",
             a5: "Oui, si un objet de taille connue figure sur la photo. Le mode AR ne peut déterminer l’échelle qu’à la prise de vue. Si l’app peut lire la date de prise de vue, elle l’utilise. Vous pouvez vérifier ou modifier la date avant d’enregistrer, même pour une photo non datée.",
             q6: "L’application me rappellera-t-elle de mesurer ?",
@@ -1551,7 +1551,7 @@
             q3: "Wie genau ist es?",
             a3: "Fotografieren Sie die Schlange auf einer ebenen Fläche senkrecht von oben. Der AR-Modus kann etwas ungenauer sein als die Messung mit Lineal. Für möglichst genaue Ergebnisse legen Sie ein Lineal daneben.",
             q4: "Ist es kostenlos?",
-            a4: "Messungen, Wachstumskurven, CSV-Export und Cloud-Synchronisierung sind kostenlos. Du kannst 30 Messungen speichern und 3 Tierprofile erstellen. Premium hebt diese Grenzen auf und schaltet die automatische KI-Kontur frei. Auf iOS und Android kannst du die KI f\u00fcr bis zu 10 gespeicherte Messungen kostenlos ausprobieren.",
+            a4: "Ja. Messungen, Wachstumskurven, Export und Synchronisierung sind kostenlos. Du kannst bis zu 3 Schlangen erfassen und 30 Messungen speichern. Auf iOS und Android kannst du die automatisch erkannten Konturen von 10 Fotos speichern. Measurer bietet unbegrenzten Messverlauf, automatische Erkennung und Platz für 10 Tiere. Premium ergänzt das erweiterte Scalebook-Tagebuch und erhöht das Limit auf 150 Tiere.",
             q5: "Kann ich Fotos messen, die Monate alt sind?",
             a5: "Ja, wenn ein Gegenstand bekannter Größe auf dem Foto zu sehen ist. Der AR-Modus erfasst den Maßstab nur bei der Aufnahme. Wenn das Aufnahmedatum gelesen werden kann, verwendet es die App. Vor dem Speichern kannst du das Datum prüfen oder ändern, auch bei Fotos ohne Datum.",
             q6: "Erinnert mich die App ans Messen?",
@@ -1615,7 +1615,7 @@
             q3: "Qu\u00e3o preciso \u00e9?",
             a3: "Fotografe de cima em uma superfície plana. O modo AR pode ser um pouco menos preciso do que a medição com régua. Para maior precisão, coloque uma régua ao lado da cobra.",
             q4: "\u00c9 gratuito?",
-            a4: "Medir, ver gr\u00e1ficos de crescimento, exportar CSV e sincronizar na nuvem s\u00e3o recursos gratuitos. Voc\u00ea pode salvar 30 medi\u00e7\u00f5es e criar 3 perfis. O Premium remove esses limites e libera o tra\u00e7ado autom\u00e1tico com IA. No iOS e Android, voc\u00ea pode testar a IA gratuitamente em 10 medi\u00e7\u00f5es salvas.",
+            a4: "Sim. Medições, gráficos de crescimento, exportação e sincronização são gratuitos. Você pode acompanhar até 3 cobras e salvar 30 medições. No iOS e Android, pode salvar o traçado automático de 10 fotos. O Measurer inclui histórico ilimitado, traçado automático e até 10 animais. O Premium adiciona o diário avançado do Scalebook e aumenta o limite para 150 animais.",
             q5: "Posso medir fotos tiradas h\u00e1 meses?",
             a5: "Sim, se houver um objeto de tamanho conhecido na foto. O modo AR só determina a escala no momento da captura. Se o app conseguir ler a data em que a foto foi tirada, ele usará essa data. Você pode conferir ou alterar a data antes de salvar, mesmo em fotos sem data.",
             q6: "A aplicação lembra-me de medir?",
@@ -1679,7 +1679,7 @@
             q3: "Quanto \u00e8 preciso?",
             a3: "Scatta perpendicolarmente dall’alto su una superficie piana. La modalità AR può essere un po’ meno precisa della misura con il righello. Per la massima precisione usa un righello.",
             q4: "\u00c8 gratuito?",
-            a4: "Misurazioni, grafici di crescita, esportazione CSV e sincronizzazione sono gratuiti. Puoi salvare 30 misurazioni e creare 3 profili. Premium rimuove questi limiti e sblocca il tracciamento automatico con IA. Su iOS e Android puoi provare l\u2019IA gratis su 10 misurazioni salvate.",
+            a4: "Sì. Misurazioni, grafici di crescita, esportazione e sincronizzazione sono gratuiti. Puoi seguire fino a 3 serpenti e salvare 30 misurazioni. Su iOS e Android puoi salvare il tracciamento automatico di 10 foto. Measurer include una cronologia illimitata, il tracciamento automatico e fino a 10 animali. Premium aggiunge il diario avanzato di Scalebook e porta il limite a 150 animali.",
             q5: "Posso misurare foto scattate mesi fa?",
             a5: "Sì, se nella foto si vede un oggetto di dimensioni note. La modalità AR rileva la scala solo al momento dello scatto. Se l’app può leggere la data dello scatto, la usa. Puoi verificare o modificare la data prima di salvare, anche per le foto senza data.",
             q6: "L’app mi ricorderà di misurare?",
@@ -1747,7 +1747,7 @@
             q3: "Наскільки це точно?",
             a3: "Знімайте прямо згори на рівній поверхні. У режимі AR точність може бути трохи нижчою, ніж із лінійкою. Для найточнішого вимірювання покладіть поряд зі змією лінійку.",
             q4: "Це безкоштовно?",
-            a4: "\u0423 \u0431\u0435\u0437\u043a\u043e\u0448\u0442\u043e\u0432\u043d\u043e\u043c\u0443 \u043f\u043b\u0430\u043d\u0456 \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0456 \u0432\u0438\u043c\u0456\u0440\u044e\u0432\u0430\u043d\u043d\u044f, \u0433\u0440\u0430\u0444\u0456\u043a\u0438 \u0440\u043e\u0441\u0442\u0443, \u0435\u043a\u0441\u043f\u043e\u0440\u0442 CSV \u0456 \u0441\u0438\u043d\u0445\u0440\u043e\u043d\u0456\u0437\u0430\u0446\u0456\u044f. \u041c\u043e\u0436\u043d\u0430 \u0437\u0431\u0435\u0440\u0435\u0433\u0442\u0438 30 \u0432\u0438\u043c\u0456\u0440\u044e\u0432\u0430\u043d\u044c \u0456 \u0441\u0442\u0432\u043e\u0440\u0438\u0442\u0438 3 \u043f\u0440\u043e\u0444\u0456\u043b\u0456. \u041f\u0440\u0435\u043c\u0456\u0443\u043c \u0437\u043d\u0456\u043c\u0430\u0454 \u0446\u0456 \u043b\u0456\u043c\u0456\u0442\u0438 \u0439 \u0432\u0456\u0434\u043a\u0440\u0438\u0432\u0430\u0454 \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u043d\u0443 \u0440\u043e\u0437\u043c\u0456\u0442\u043a\u0443 \u0437\u0430 \u0434\u043e\u043f\u043e\u043c\u043e\u0433\u043e\u044e \u0428\u0406. \u041d\u0430 iOS \u0442\u0430 Android \u0457\u0457 \u043c\u043e\u0436\u043d\u0430 \u0431\u0435\u0437\u043a\u043e\u0448\u0442\u043e\u0432\u043d\u043e \u0441\u043f\u0440\u043e\u0431\u0443\u0432\u0430\u0442\u0438 \u043d\u0430 10 \u0437\u0431\u0435\u0440\u0435\u0436\u0435\u043d\u0438\u0445 \u0432\u0438\u043c\u0456\u0440\u044e\u0432\u0430\u043d\u043d\u044f\u0445.",
+            a4: "Так. Вимірювання, графіки росту, експорт і синхронізація безкоштовні. Можна відстежувати ріст до 3 змій і зберегти 30 вимірювань. На iOS і Android можна зберегти авторозмітку для 10 фото. Measurer включає необмежену історію вимірювань, авторозмітку й до 10 тварин. Premium додає розширений щоденник Scalebook і збільшує ліміт до 150 тварин.",
             q5: "\u0427\u0438 \u043c\u043e\u0436\u043d\u0430 \u0432\u0438\u043c\u0456\u0440\u044f\u0442\u0438 \u0444\u043e\u0442\u043e, \u0437\u043d\u044f\u0442\u0456 \u043c\u0456\u0441\u044f\u0446\u0456 \u0442\u043e\u043c\u0443?",
             a5: "Так, якщо на звичайному фото видно предмет відомого розміру. AR визначає масштаб лише під час зйомки. Якщо застосунок може прочитати дату знімання, він її використає. Перед збереженням дату можна перевірити або змінити, зокрема для знімків без дати.",
             q6: "Чи нагадає застосунок про замір?",
@@ -1816,7 +1816,7 @@
             q3: "Hoe nauwkeurig is het?",
             a3: "Fotografeer de slang op een vlakke ondergrond recht van boven. De AR-modus kan iets minder nauwkeurig zijn. Gebruik voor de nauwkeurigste meting een liniaal.",
             q4: "Is het gratis?",
-            a4: "Meten, groeigrafieken, CSV-export en cloudsynchronisatie zijn gratis. Je kunt 30 metingen opslaan en 3 profielen aanmaken. Premium heft die limieten op en ontgrendelt automatisch overtrekken met AI. Op iOS en Android kun je AI gratis proberen voor 10 opgeslagen metingen.",
+            a4: "Ja. Meten, groeigrafieken, exporteren en synchroniseren zijn gratis. Je kunt tot 3 slangen volgen en 30 metingen opslaan. Op iOS en Android kun je de automatisch getekende lijn voor 10 foto’s opslaan. Measurer biedt een onbeperkte meetgeschiedenis, automatische herkenning en ruimte voor 10 dieren. Premium voegt het uitgebreide dagboek van Scalebook toe en verhoogt de limiet tot 150 dieren.",
             q5: "Kan ik foto's van maanden geleden meten?",
             a5: "Ja, als er een voorwerp met een bekende maat op de foto staat. De AR-modus bepaalt de schaal alleen tijdens het fotograferen. Als de app de opnamedatum kan lezen, gebruikt hij die datum. Je kunt de datum controleren of wijzigen voordat je opslaat, ook bij foto’s zonder datum.",
             q6: "Herinnert de app me eraan te meten?",
@@ -1885,7 +1885,7 @@
             q3: "Jak dokładny jest pomiar?",
             a3: "Fotografuj pionowo z góry na płaskiej powierzchni. Pomiar w trybie AR może być nieco mniej dokładny niż z linijką. Jeśli zależy Ci na precyzji, połóż linijkę obok węża.",
             q4: "Czy to za darmo?",
-            a4: "Pomiary, wykresy wzrostu, eksport CSV i synchronizacja s\u0105 bezp\u0142atne. Mo\u017cesz zapisa\u0107 30 pomiar\u00f3w i utworzy\u0107 3 profile. Premium znosi limity i odblokowuje automatyczne obrysowywanie z AI. Na iOS i Androidzie mo\u017cesz bezp\u0142atnie wypr\u00f3bowa\u0107 AI przy 10 zapisanych pomiarach.",
+            a4: "Tak. Pomiary, wykresy wzrostu, eksport i synchronizacja są bezpłatne. Możesz śledzić wzrost do 3 węży i zapisać 30 pomiarów. Na iOS i Androidzie możesz zapisać automatyczny obrys na 10 zdjęciach. Measurer oferuje historię bez limitu, automatyczny obrys i miejsce dla 10 zwierząt. Premium dodaje rozszerzony dziennik Scalebook i zwiększa limit do 150 zwierząt.",
             q5: "Czy mog\u0119 zmierzy\u0107 zdj\u0119cia sprzed kilku miesi\u0119cy?",
             a5: "Tak, jeśli na zdjęciu widać przedmiot o znanych wymiarach. Tryb AR ustala skalę tylko podczas robienia zdjęcia. Jeśli aplikacja odczyta datę zrobienia zdjęcia, użyje jej. Datę możesz sprawdzić lub zmienić przed zapisem, również dla zdjęć bez daty.",
             q6: "Czy aplikacja przypomni o pomiarze?",
@@ -1954,7 +1954,7 @@
             q3: "精度はどのくらいですか？",
             a3: "平らな場所で真上から撮影してください。ARモードでは定規を使った測定よりも精度が少し下がることがあります。より正確に測りたい場合は定規を使いましょう。",
             q4: "無料ですか？",
-            a4: "\u6e2c\u5b9a\u3001\u6210\u9577\u30b0\u30e9\u30d5\u3001CSV \u30a8\u30af\u30b9\u30dd\u30fc\u30c8\u3001\u540c\u671f\u306f\u7121\u6599\u3067\u3059\u3002\u6e2c\u5b9a\u3092 30 \u4ef6\u4fdd\u5b58\u3057\u3001\u30d7\u30ed\u30d5\u30a3\u30fc\u30eb\u3092 3 \u4ef6\u4f5c\u6210\u3067\u304d\u307e\u3059\u3002\u30d7\u30ec\u30df\u30a2\u30e0\u3067\u306f\u4e0a\u9650\u304c\u306a\u304f\u306a\u308a\u3001AI \u81ea\u52d5\u30c8\u30ec\u30fc\u30b9\u304c\u4f7f\u3048\u307e\u3059\u3002iOS \u3068 Android \u3067\u306f\u4fdd\u5b58\u3059\u308b\u6e2c\u5b9a 10 \u4ef6\u307e\u3067 AI \u3092\u7121\u6599\u3067\u8a66\u305b\u307e\u3059\u3002",
+            a4: "はい。測定、成長グラフ、エクスポート、同期は無料です。ヘビを3匹まで登録でき、測定記録を30件保存できます。iOSとAndroidでは、写真10枚分の自動トレース結果を保存できます。Measurerでは記録の保存件数に制限がなく、自動トレースが使え、動物を10匹まで登録できます。PremiumではScalebookの高度な飼育記録機能が加わり、上限は150匹になります。",
             q5: "\u6570\u304b\u6708\u524d\u306b\u64ae\u3063\u305f\u5199\u771f\u3067\u3082\u6e2c\u5b9a\u3067\u304d\u307e\u3059\u304b\uff1f",
             a5: "大きさのわかる物が写っていれば、以前の写真でも測定できます。ARで縮尺を取得できるのは撮影時だけです。撮影日を読み取れる場合、アプリはその日付を使用します。撮影日がない写真も含めて、保存前に日付を確認したり変更したりできます。",
             q6: "測定を思い出させてくれますか？",
@@ -2023,7 +2023,7 @@
             q3: "정확도는 어느 정도인가요?",
             a3: "뱀이 평평한 곳에 있을 때 바로 위에서 아래로 촬영하세요. AR 모드는 자를 사용할 때보다 정확도가 조금 낮을 수 있어요. 더 정확한 측정이 필요하면 뱀 옆에 자를 놓으세요.",
             q4: "무료인가요?",
-            a4: "\uce21\uc815, \uc131\uc7a5 \uadf8\ub798\ud504, CSV \ub0b4\ubcf4\ub0b4\uae30\uc640 \ub3d9\uae30\ud654\ub294 \ubb34\ub8cc\uc785\ub2c8\ub2e4. \uce21\uc815 \uae30\ub85d 30\uac1c\ub97c \uc800\uc7a5\ud558\uace0 \ud504\ub85c\ud544 3\uac1c\ub97c \ub9cc\ub4e4 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \ud504\ub9ac\ubbf8\uc5c4\uc740 \ud55c\ub3c4\ub97c \ud574\uc81c\ud558\uace0 AI \uc790\ub3d9 \ucd94\uc801\uc744 \uc81c\uacf5\ud569\ub2c8\ub2e4. iOS\uc640 Android\uc5d0\uc11c \uc800\uc7a5\ud558\ub294 \uce21\uc815 10\uac1c\uae4c\uc9c0 AI\ub97c \ubb34\ub8cc\ub85c \uccb4\ud5d8\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.",
+            a4: "네. 측정, 성장 그래프, 내보내기, 동기화는 무료입니다. 뱀을 최대 3마리까지 등록하고 측정 기록을 30개까지 저장할 수 있습니다. iOS와 Android에서는 사진 10장의 자동 추적 결과를 저장할 수 있습니다. Measurer는 측정 기록 무제한 저장과 자동 추적을 지원하며 동물을 최대 10마리까지 등록할 수 있습니다. Premium은 Scalebook 고급 사육 일지를 제공하며 한도가 150마리로 늘어납니다.",
             q5: "\uba87 \ub2ec \uc804\uc5d0 \ucc0d\uc740 \uc0ac\uc9c4\ub3c4 \uce21\uc815\ud560 \uc218 \uc788\ub098\uc694?",
             a5: "크기를 아는 물체가 사진에 함께 찍혀 있으면 측정할 수 있어요. AR 모드는 촬영할 때만 축척을 구할 수 있어요. 앱이 촬영 날짜를 읽을 수 있으면 그 날짜를 사용합니다. 날짜가 없는 사진도 저장하기 전에 날짜를 확인하거나 변경할 수 있습니다.",
             q6: "측정할 때를 알려 주나요?",
@@ -2092,7 +2092,7 @@
             q3: "ما مدى دقته؟",
             a3: "صوّر الثعبان من الأعلى مباشرة على سطح مستوٍ. قد يكون القياس بوضع الواقع المعزز (AR) أقل دقة بقليل من القياس بالمسطرة. للحصول على أدق نتيجة، ضع مسطرة بجوار الثعبان.",
             q4: "هل هو مجاني؟",
-            a4: "\u0627\u0644\u0642\u064a\u0627\u0633\u0627\u062a \u0648\u0645\u062e\u0637\u0637\u0627\u062a \u0627\u0644\u0646\u0645\u0648 \u0648\u062a\u0635\u062f\u064a\u0631 CSV \u0648\u0627\u0644\u0645\u0632\u0627\u0645\u0646\u0629 \u0627\u0644\u0633\u062d\u0627\u0628\u064a\u0629 \u0645\u062c\u0627\u0646\u064a\u0629. \u064a\u0645\u0643\u0646\u0643 \u062d\u0641\u0638 30 \u0642\u064a\u0627\u0633\u064b\u0627 \u0648\u0625\u0646\u0634\u0627\u0621 3 \u0645\u0644\u0641\u0627\u062a \u0644\u0644\u062d\u064a\u0648\u0627\u0646\u0627\u062a. \u062a\u0632\u064a\u0644 \u0628\u0631\u064a\u0645\u064a\u0648\u0645 \u0647\u0630\u0647 \u0627\u0644\u062d\u062f\u0648\u062f \u0648\u062a\u062a\u064a\u062d \u0627\u0644\u062a\u062a\u0628\u0639 \u0627\u0644\u062a\u0644\u0642\u0627\u0626\u064a \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a. \u0639\u0644\u0649 iOS \u0648Android \u064a\u0645\u0643\u0646\u0643 \u062a\u062c\u0631\u0628\u062a\u0647 \u0645\u062c\u0627\u0646\u064b\u0627 \u0641\u064a 10 \u0642\u064a\u0627\u0633\u0627\u062a \u0645\u062d\u0641\u0648\u0638\u0629.",
+            a4: "نعم. القياس ومخططات النمو والتصدير والمزامنة مجانية. يمكنك تتبّع نمو 3 ثعابين وحفظ 30 قياسًا. على iOS وAndroid يمكنك حفظ نتائج التتبع التلقائي لـ 10 صور. تمنحك خطة Measurer سجل قياسات غير محدود وتتبعًا تلقائيًا وإمكانية تسجيل 10 حيوانات. تضيف خطة Premium سجل Scalebook المتقدم وترفع الحد إلى 150 حيوانًا.",
             q5: "\u0647\u0644 \u064a\u0645\u0643\u0646\u0646\u064a \u0642\u064a\u0627\u0633 \u0635\u0648\u0631 \u0627\u0644\u062a\u0642\u0637\u062a\u0647\u0627 \u0642\u0628\u0644 \u0623\u0634\u0647\u0631\u061f",
             a5: "نعم، إذا ظهر في الصورة جسم معلوم الأبعاد. لا يحدّد وضع الواقع المعزز (AR) المقياس إلا وقت التصوير. إذا أمكن للتطبيق قراءة تاريخ التقاط الصورة، فسيستخدمه. يمكنك مراجعة التاريخ أو تغييره قبل الحفظ، حتى في الصور التي لا تحمل تاريخًا.",
             q6: "هل يذكّرني التطبيق بالقياس؟",

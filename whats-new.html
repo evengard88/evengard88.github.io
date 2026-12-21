@@ -102,7 +102,7 @@
             document.querySelector('.logo').href = homePath(lang);
             var canon = document.querySelector('link[rel="canonical"]');
             if (canon) canon.href = 'https://snakemeasurer.com' + pagePath(lang);
-            ['pricingLink', 'pricingLink2'].forEach(function(id) { document.getElementById(id).textContent = ui.pricing; });
+            ['pricingLink', 'pricingLink2'].forEach(function(id) { var a = document.getElementById(id); a.textContent = ui.pricing; a.href = homePath(lang) + 'pricing.html'; });
             var out = '';
             D.releases[lang].forEach(function(r) {
                 out += '<section class="release"><div class="release-head"><h2>' + (r.post ? '<a href="' + r.post + '">' + esc(r.v) + '</a>' : esc(r.v)) + '</h2>' + (r.d ? '<time datetime="' + r.d + '">' + esc(fmtDate(r.d, lang)) + '</time>' : '') + '</div>';

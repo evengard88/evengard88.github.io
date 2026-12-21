@@ -263,7 +263,7 @@ def html(data, lang):
             <a href="{home_path(lang)}" class="logo"><img src="/icon-192.png" alt="" width="32" height="32"><span>Snake Measurer</span></a>
             <nav class="nav-links">
                 <a href="{home_path(lang)}" id="homeLink">{esc(ui["home"])}</a>
-                <a href="/pricing.html" id="pricingLink" class="opt">{esc(ui["pricing"])}</a>
+                <a href="{home_path(lang)}pricing.html" id="pricingLink" class="opt">{esc(ui["pricing"])}</a>
                 <select class="lang-select" id="langSelect" aria-label="Language">
 {options}
                 </select>
@@ -278,7 +278,7 @@ def html(data, lang):
         <div id="releases">{releases_html(data, lang)}</div>
     </main>
     <footer>
-        <a href="{home_path(lang)}" id="homeLink2">{esc(ui["home"])}</a> · <a href="/pricing.html" id="pricingLink2">{esc(ui["pricing"])}</a> · <a href="/refund-policy.html">Refund Policy</a>
+        <a href="{home_path(lang)}" id="homeLink2">{esc(ui["home"])}</a> · <a href="{home_path(lang)}pricing.html" id="pricingLink2">{esc(ui["pricing"])}</a> · <a href="/refund-policy.html">Refund Policy</a>
         <div style="margin-top: 12px;">© 2026 Snake Measurer · <a href="mailto:support@snakemeasurer.com">support@snakemeasurer.com</a></div>
     </footer>
     <script id="data" type="application/json">{payload}</script>
@@ -314,7 +314,7 @@ def html(data, lang):
             document.querySelector('.logo').href = homePath(lang);
             var canon = document.querySelector('link[rel="canonical"]');
             if (canon) canon.href = 'https://snakemeasurer.com' + pagePath(lang);
-            ['pricingLink', 'pricingLink2'].forEach(function(id) {{ document.getElementById(id).textContent = ui.pricing; }});
+            ['pricingLink', 'pricingLink2'].forEach(function(id) {{ var a = document.getElementById(id); a.textContent = ui.pricing; a.href = homePath(lang) + 'pricing.html'; }});
             var out = '';
             D.releases[lang].forEach(function(r) {{
                 out += '<section class="release"><div class="release-head"><h2>' + (r.post ? '<a href="' + r.post + '">' + esc(r.v) + '</a>' : esc(r.v)) + '</h2>' + (r.d ? '<time datetime="' + r.d + '">' + esc(fmtDate(r.d, lang)) + '</time>' : '') + '</div>';
